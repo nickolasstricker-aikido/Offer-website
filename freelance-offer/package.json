@@ -6,10 +6,13 @@
     "predev": "node scripts/predev.js",
     "dev": "next dev",
     "build": "next build",
+    "build:zen": "next build && node scripts/copy-zen.js",
     "start": "next start",
+    "start:zen": "node --env-file-if-exists=.env.local -r @aikidosec/firewall/instrument .next/standalone/server.js",
     "lint": "next lint"
   },
   "dependencies": {
+    "@aikidosec/firewall": "1.9.3",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.1.0",
     "@fortawesome/free-solid-svg-icons": "^7.0.1",
@@ -17,6 +20,7 @@
     "@stripe/stripe-js": "^10.0.0",
     "framer-motion": "^12.16.0",
     "geist": "^1.2.0",
+    "lodash": "4.17.20",
     "lucide-react": "^0.513.0",
     "next": "^15.3.6",
     "qrcode.react": "^4.2.0",
@@ -26,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@types/lodash": "^4.17.28",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
